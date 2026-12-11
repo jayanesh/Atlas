@@ -38,7 +38,7 @@ app.post('/register', (req, res)=> {
 
 app.get('/users', (req, res)=> {
     userModel.find()
-    .then((data)=> console.log(data))
+    .then((data)=> res.send(data))
     .catch((err)=> console.log(err))
 });
 
