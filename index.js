@@ -2,16 +2,15 @@ const express = require('express');
 const mongoose = require('mongoose');
 require('dotenv').config();
 
-const app = express();
-
+let app = express();
 mongoose.connect(process.env.MONGODB_URI)
 .then(()=> {
-    console.log(`Connected to MongoDB Atlas`);
+    console.log("Atlas Database Connected.");
 })
 .catch((err)=> {
-    console.log(err.message);
-})
+    console.log(err);
+});
 
 app.listen(process.env.PORT || 5000, ()=> {
-    console.log(`Server is Running on Port ${process.env.PORT || 5000}`);
+    console.log(`Server is Running on Port 5000.`);
 });
